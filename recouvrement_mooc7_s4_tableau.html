@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Le tableau des délais — MOOC 7 Gestion du temps</title>
+<style>
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.enc.okb{background:#F1F8F3;border-left-color:var(--ok)}.enc.okb .t{color:var(--ok)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div,.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.5px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.tri .h,.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+td.n{text-align:right;white-space:nowrap}
+b,strong{color:var(--vert)}
+button{font-family:inherit}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--prune);color:#fff;border:0;border-radius:8px;padding:11px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn.sec{background:#fff;color:var(--prune);border:2px solid var(--prune)}
+.btn:disabled{background:#B9A9B4;cursor:default}
+.btn.valide{background:var(--ok)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+.score{font-weight:800;color:var(--prune-fonce);font-size:17px}
+.fige{pointer-events:none}
+.mail{background:#fff;border:1px solid var(--filet);border-radius:8px;font-size:14.8px;margin:12px 0}
+.mail .tete{background:var(--prune-clair);padding:8px 14px;border-radius:8px 8px 0 0;font-size:13.5px;color:var(--prune-fonce)}
+.mail .corps{padding:12px 16px}
+textarea{width:100%;min-height:90px;font-family:inherit;font-size:15px;padding:10px 12px;border:1.5px solid var(--filet);border-radius:8px}
+textarea:disabled{background:#F7F2F5}
+.modele{display:none}
+.modele.vu{display:block}
+.coche label{display:block;padding:4px 0;cursor:pointer}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:640px){.duo,.tri{grid-template-columns:1fr}h1{font-size:22px}}
+
+.flux{display:flex;flex-direction:column;align-items:center;gap:0;margin:18px 0}
+.flux .b{background:#fff;border:1.5px solid var(--filet);border-radius:10px;padding:12px 16px;width:100%;max-width:640px;font-size:14.6px}
+.flux .b.q{background:#FCF8F0;border-color:#E8D3A6}
+.flux .b.a{background:var(--prune-clair);border-color:#E2C3D7}
+.flux .b.r{background:#FBF4F4;border-color:#E7C2C2}
+.flux .b .h{font-weight:800;color:var(--prune-fonce);font-size:13.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.flux .f{color:var(--accent);font-size:20px;line-height:1;padding:4px 0}
+.branches{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.lbl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.lbl.oui{color:var(--ok)}.lbl.non{color:var(--ko)}
+.ref{font-size:12.5px;color:var(--gris-moyen);margin-top:4px}
+dl.lex{margin:0}dl.lex dt{font-weight:800;color:var(--prune-fonce);margin-top:14px}dl.lex dd{margin:2px 0 0 0}
+@media(max-width:640px){.branches{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">MOOC 7 · Gestion du temps <span>/</span> Séquence 4</div><h1>Le tableau des délais</h1><p class="sous">Le fil rouge des MOOC 3 à 6</p>
+</div></header>
+<div class="wrap">
+<h2><span class="num">1 ·</span>Les délais qui structurent le métier</h2>
+<div class="carte"><table><thead><tr><th>Situation</th><th>Délai</th><th>Point de départ</th><th>Si on le laisse passer</th><th>MOOC</th></tr></thead><tbody>
+<tr><td>Opposition du locataire à l'injonction de restituer</td><td><b>15 jours</b></td><td>Signification de l'ordonnance</td><td>L'ordonnance devient exécutoire</td><td>3</td></tr>
+<tr><td>Commandement de restituer (locataire absent)</td><td><b>8 jours</b></td><td>Signification du commandement</td><td>Appréhension à ses frais</td><td>3</td></tr>
+<tr><td>Déclaration de saisie au SIV</td><td><b>2 ans</b>, renouvelable</td><td>Déclaration</td><td>Le blocage tombe</td><td>3</td></tr>
+<tr><td>Déclaration de créance</td><td><b>2 mois</b></td><td>Publication au BODACC</td><td>Créance inopposable : en pratique perdue</td><td>4</td></tr>
+<tr><td>Revendication du véhicule (contrat non publié)</td><td><b>3 mois</b></td><td>Publication au BODACC</td><td>Le véhicule reste dans l'actif</td><td>4</td></tr>
+<tr><td>Réponse de l'administrateur à la mise en demeure</td><td><b>1 mois</b></td><td>Réception</td><td>Contrat résilié de plein droit</td><td>4</td></tr>
+<tr><td>Relevé de forclusion</td><td><b>6 mois</b></td><td>Publication au BODACC</td><td>Plus aucun rattrapage</td><td>4</td></tr>
+<tr><td>Contestation de la recevabilité</td><td><b>15 jours</b></td><td>Notification</td><td>Dossier examiné, poursuites suspendues</td><td>5</td></tr>
+<tr><td>Refus d'un plan conventionnel</td><td><b>30 jours</b></td><td>Réception</td><td>Silence : accord réputé acquis</td><td>5</td></tr>
+<tr><td>Contestation des mesures imposées</td><td><b>30 jours</b></td><td>Notification</td><td>Mesures subies</td><td>5</td></tr>
+<tr><td>Caducité d'un plan conventionnel</td><td><b>15 jours</b></td><td>Mise en demeure restée sans effet</td><td>— (reprise des poursuites)</td><td>5</td></tr>
+<tr><td>Sommation de prendre parti</td><td><b>4 mois</b>, puis <b>2 mois</b></td><td>Décès, puis sommation</td><td>Sans sommation : renonçant au bout de 10 ans</td><td>6</td></tr>
+<tr><td>Déclaration (héritier à l'actif net)</td><td><b>15 mois</b></td><td>Publicité de l'acceptation</td><td>Créance non garantie éteinte</td><td>6</td></tr>
+<tr><td>Déclaration à l'assureur emprunteur</td><td><b>2 ans</b></td><td>Décès</td><td>Prescription : la garantie est perdue</td><td>6</td></tr>
+</tbody></table>
+<div class="enc ci"><span class="t">Le réflexe</span>Pour chaque délai : quel est le point de départ ? Échéance posée, rappel à mi-parcours, rappel de sécurité avant l'échéance — jamais le dernier jour.</div></div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+</body></html>
